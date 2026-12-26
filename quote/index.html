@@ -29,6 +29,7 @@ button{font:inherit;font-size:15px;color:var(--fg);background:var(--bg3);border:
 .opt label{display:flex;gap:10px;align-items:flex-start}.opt input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--brass);flex:none}.opt small{display:block;color:var(--mut);font-size:13px}.opt .p{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}.opt input[type=number]{width:76px;text-align:center}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.sum div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.sum small{display:block;color:var(--mut);font-size:12px;letter-spacing:.14em;text-transform:uppercase}.sum b{font-family:"Barlow Condensed","Arial Narrow",ui-sans-serif,sans-serif;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}.sum .t b{color:var(--brass)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.acts .go{background:var(--brass);border-color:var(--brass);color:#16130a;font-weight:700}.acts .go:hover{filter:brightness(1.08)}#st{color:var(--mut);font-size:14px}
+.req{padding:18px}.req h2{margin:0 0 6px;font-size:18px}.req p{margin:0 0 14px;color:var(--mut);font-size:15px}.req a{color:var(--brass);overflow-wrap:anywhere}.reqg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}.reqg .w{grid-column:1/-1}.reqg label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}input[type=text],textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0;resize:vertical}.req .fine{margin:12px 0 0;font-size:13px}#st2{color:var(--mut);font-size:14px}
 .notes{color:var(--mut);font-size:14px;display:flex;flex-direction:column;gap:4px}.notes p{margin:0}.notes strong{color:var(--fg);font-weight:600}
 @media (max-width:680px){.job{grid-template-columns:minmax(0,1fr) 120px}.job>div:first-child{grid-column:1/-1}.amt{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:baseline}.lab{display:block}.card{padding:4px 14px}}
 </style></head><body>
@@ -44,7 +45,11 @@ button{font:inherit;font-size:15px;color:var(--fg);background:var(--bg3);border:
 <div class="opt"><label for="xd"><span>Extra different designs<small>Each additional design in the same order, <span id="xdp"></span> once.</small></span></label><input type="number" id="xd" min="0" max="20" step="1" value="0" inputmode="numeric"></div>
 </section>
 <section class="sum" aria-live="polite" aria-atomic="true"><div class="t"><small>Estimated total</small><b id="tot">$0</b></div><div><small>Average per part</small><b id="avg">&ndash;</b></div></section>
-<div class="acts"><button type="button" class="go" id="save">Save quote as image</button><button type="button" id="copy">Copy as text</button><button type="button" id="clear">Clear</button><span id="st" role="status" aria-live="polite"></span></div>
+<div class="acts"><button type="button" class="go" id="save">Save quote as image</button><button type="button" id="clear">Clear</button><span id="st" role="status" aria-live="polite"></span></div>
+<section class="card req" aria-labelledby="reqh"><h2 id="reqh">Request an official quote</h2><p>This page gives an estimate. For an official quote, email it to <a id="mail" href="mailto:thefifthdevelopment+quotes@gmail.com">thefifthdevelopment+quotes@gmail.com</a>. The button below opens your email app with everything filled in.</p>
+<div class="reqg"><div><label for="nm">Your name</label><input type="text" id="nm" maxlength="60" autocomplete="name"></div><div><label for="ct">Phone (optional)</label><input type="text" id="ct" maxlength="60"></div><div class="w"><label for="nt">Notes (optional)</label><textarea id="nt" rows="3" maxlength="800" placeholder="What text, numbers or design you want, the magazine and baseplate brand, colors, deadline"></textarea></div></div>
+<div class="acts"><button type="button" class="go" id="send">Email my quote request</button><button type="button" id="cpa">Copy email address</button><button type="button" id="copy">Copy quote as text</button><span id="st2" role="status" aria-live="polite"></span></div>
+<p class="fine">If the button does nothing, copy the address and the quote text and paste them into an email yourself. Attach your logo or artwork file, and the saved quote image if you have it.</p></section>
 <section class="notes" id="notes" aria-label="Notes"></section>
 </main>
 <footer><span>&copy; 2026 Fifth Development</span><span>thefifthdevelopment.com</span></footer>
@@ -52,7 +57,7 @@ button{font:inherit;font-size:15px;color:var(--fg);background:var(--bg3);border:
 <script>
 var PRICES={
   jobs:[
-    {name:"Text (numbers/initials)",sub:"",first:20,covers:4,more:3,alu:false,parts:1},
+    {name:"Text (numbers/initials)",sub:"Magazine or baseplate",first:20,covers:4,more:3,alu:false,parts:1},
     {name:"Design on basepads",sub:"Includes text (numbers/initials)",first:25,covers:1,more:6,alu:true,parts:1},
     {name:"Design on magazines",sub:"Includes text (numbers/initials)",first:55,covers:1,more:10,alu:false,parts:1},
     {name:"Magazine + basepad sets",sub:"Design on both, includes text (numbers/initials)",first:75,covers:1,more:12,alu:true,parts:2}
@@ -73,9 +78,9 @@ PRICES.notes.forEach(function(t){var p=document.createElement("p");p.textContent
 function qv(i){var v=Math.floor(parseFloat($("q"+i).value));return isFinite(v)&&v>0?Math.min(999,v):0}
 function work(){var L=[],tot=0,parts=0;J.forEach(function(j,i){var q=qv(i),fk=parseInt($("f"+i).value,10)||0,f=F[fk],t=q>0?j.first+Math.max(0,q-j.covers)*j.more+(PRICES.finishPer==="job"?f.add:f.add*q):0;L.push({j:j,q:q,f:f,t:t});tot+=t;parts+=q*j.parts});
 var X=[];if($("art").checked)X.push(["Custom artwork (once)",PRICES.artwork]);if($("redo").checked)X.push(["Logo cleanup (once)",PRICES.cleanup]);var xd=Math.max(0,Math.min(20,Math.floor(parseFloat($("xd").value))||0));if(xd>0)X.push([xd+" extra design"+(xd>1?"s":""),xd*PRICES.extraDesign]);X.forEach(function(x){tot+=x[1]});return{L:L,X:X,tot:tot,parts:parts}}
-function calc(){var W=work();W.L.forEach(function(l,i){$("t"+i).textContent=l.q>0?m(l.t):"\u2013";$("e"+i).textContent=l.q>0?m(l.t/l.q)+" each":"";$("w"+i).hidden=!(l.j.alu&&l.f.deep)});$("tot").textContent=m(W.tot);$("avg").textContent=W.parts>0?m(W.tot/W.parts):"\u2013";$("st").textContent="";return W}
+function calc(){var W=work();W.L.forEach(function(l,i){$("t"+i).textContent=l.q>0?m(l.t):"\u2013";$("e"+i).textContent=l.q>0?m(l.t/l.q)+" each":"";$("w"+i).hidden=!(l.j.alu&&l.f.deep)});$("tot").textContent=m(W.tot);$("avg").textContent=W.parts>0?m(W.tot/W.parts):"\u2013";$("st").textContent="";$("st2").textContent="";return W}
 function has(W){return W.L.some(function(l){return l.q>0})}
-function text(W){var a=["Fifth Development laser engraving quote"];W.L.forEach(function(l){if(l.q>0)a.push(l.q+" x "+l.j.name+", "+l.f.name.toLowerCase()+": "+m(l.t)+" ("+m(l.t/l.q)+" each)")});W.X.forEach(function(x){a.push(x[0]+": "+m(x[1]))});a.push("Estimated total: "+m(W.tot));return a.concat(PRICES.notes.slice(0,3)).join("\n")}
+function text(W){var a=["Fifth Development laser engraving quote"];W.L.forEach(function(l){if(l.q>0)a.push(l.q+" x "+l.j.name+", "+l.f.name.toLowerCase()+": "+m(l.t)+" ("+m(l.t/l.q)+" each)")});W.X.forEach(function(x){a.push(x[0]+": "+m(x[1]))});a.push("Estimated total: "+m(W.tot));var nm=$("nm").value.trim(),ct=$("ct").value.trim(),nt=$("nt").value.trim();if(nm||ct||nt)a.push("");if(nm)a.push("Name: "+nm);if(ct)a.push("Contact: "+ct);if(nt)a.push("Notes: "+nt);return a.join("\n")}
 function draw(W){var S=2,PW=900,pad=56,rows=[],cv=document.createElement("canvas"),x,y,vb=LOGO.vb.split(" ").map(Number),LH=84,ls=LH/vb[3];
 W.L.forEach(function(l){if(l.q>0)rows.push([l.q+" \u00d7 "+l.j.name,l.f.name+(l.j.sub?"  \u00b7  "+l.j.sub.charAt(0).toLowerCase()+l.j.sub.slice(1):""),m(l.t/l.q)+" each",m(l.t)])});W.X.forEach(function(r){rows.push([r[0],"","",m(r[1])])});
 var foot=["The first part of each job covers setup, so the more you order of the same design, the less each one costs."].concat(PRICES.notes.slice(0,3)),H=pad+LH+62+rows.length*58+96+foot.length*24+pad;
@@ -89,7 +94,11 @@ document.addEventListener("input",calc);document.addEventListener("change",calc)
 box.addEventListener("click",function(e){var b=e.target.closest("button[data-d]");if(!b)return;var i=b.getAttribute("data-i"),q=$("q"+i);q.value=Math.max(0,Math.min(999,qv(i)+parseInt(b.getAttribute("data-d"),10)));calc()});
 $("clear").addEventListener("click",function(){J.forEach(function(j,i){$("q"+i).value=0;$("f"+i).value=0});$("art").checked=false;$("redo").checked=false;$("xd").value=0;calc()});
 $("save").addEventListener("click",function(){var W=calc();if(!has(W)){$("st").textContent="Add at least one item first.";return}draw(W).toBlob(function(b){if(!b){$("st").textContent="Your browser could not make the image.";return}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fifth-development-quote.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);$("st").textContent="Quote image saved."},"image/png")});
-$("copy").addEventListener("click",function(){var W=calc();if(!has(W)){$("st").textContent="Add at least one item first.";return}var t=text(W);function ok(){$("st").textContent="Quote copied."}function no(){$("st").textContent="Could not copy. Use Save quote as image instead."}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,no);else no()});
+var MAIL="thefifthdevelopment+quotes@gmail.com";function say(t){$("st2").textContent=t}function clip(t,ok){function no(){say("Could not copy. Select the text and copy it by hand.")}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say(ok)},no);else no()}
+function mailUrl(W){var nm=$("nm").value.trim();return"mailto:"+MAIL+"?subject="+encodeURIComponent("Quote request"+(nm?" from "+nm:"")+", "+m(W.tot)+" estimate")+"&body="+encodeURIComponent("Hi, I would like an official quote for this:\n\n"+text(W)+"\n\n(I will attach my logo or artwork if I have one.)")}window.__mailUrl=function(){return mailUrl(work())};
+$("copy").addEventListener("click",function(){var W=calc();if(!has(W)){say("Add at least one item above first.");return}clip(text(W),"Quote text copied.")});
+$("cpa").addEventListener("click",function(){clip(MAIL,"Email address copied.")});
+$("send").addEventListener("click",function(){var W=calc();if(!has(W)){say("Add at least one item above first.");return}location.href=mailUrl(W);say("Opening your email app. If nothing opens, use the copy buttons.")});
 calc()})();
 </script>
 </body></html>
