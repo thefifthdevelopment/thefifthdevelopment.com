@@ -105,7 +105,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 (function(){
   var bg=document.querySelector(".bg"),v=[].slice.call(bg.querySelectorAll("video")),btn=document.getElementById("pp"),
       wide=matchMedia("(min-width:700px) and (min-aspect-ratio:6/5)"),
-      stop=matchMedia("(prefers-reduced-motion:reduce)").matches,   /* held until the visitor presses Play, for those who asked their device for less motion */
+      stop=false,   /* the films start by themselves for everyone; the button in the footer pauses them */
       cur=0;
   function shown(i){return wide.matches||i===cur}
   function running(){return v.some(function(x,i){return shown(i)&&!x.paused})}
